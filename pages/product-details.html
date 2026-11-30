@@ -24,18 +24,31 @@
             <div class="navbar-page-list">
                 <ul class="page-list">
                     <li><a href="../index.html">Home</a></li>
-                    <li><a href="../pages/products.html">Shop</a></li>
-                    <li><a href="../pages/products.html?filter=wishlist">Wishlist</a></li>
-                    <li><a href="../pages/cart.html">Cart</a></li>
-                    <li><a href="../pages/orders.html">Orders</a></li>
+                    <li><a href="pages/products.html">Shop</a></li>
+                    <li><a href="products.html?filter=wishlist">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="orders.html">Orders</a></li>
                 </ul>
             </div>
             <div class="icons">
-                <a href="pages/products.html?filter=wishlist"><span id="wishlist-count"></span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
-                <a href="pages/cart.html"><span id="cart-count"></span><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="products.html?filter=wishlist"><span id="wishlist-count"></span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
+                <a href="cart.html"><span id="cart-count"></span><i class="fa-solid fa-cart-shopping"></i></a>
                 <div class="avatar"><a href="pages/login.html"></a></div>
             </div>
         </nav>
     </div>
+    <main class="container">
+        <div id="product-details-container"></div>
+        <section class="reviews-section" id="reviews-section">
+            <h3 class="seciton-subtitle">Customer Reviews</h3>
+            <div id="reviews-list"></div>
+        </section>
+        <section class="products-section">
+            <div class="section-header">
+                <h2 id="section-header-heading">Recently Viewed</h2>
+            </div>
+        </section>
+    </main>
+    <script type="module" src="../js/modules/product.js"></script>
 </body>
 </html>

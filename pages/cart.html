@@ -3,9 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Shopping Cart — ShopEZ</title>
+    <link rel="icon" type="image/png" href="../assets/images/bag-shopping-solid.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
-    
+    <div class="mega-menu">
+        <nav>
+            <div class="main-logo">
+                <a href="../index.html"><i class="fa-solid fa-bag-shopping"></i> ShopEZ</a>
+            </div>
+            <div class="navbar-page-list">
+                <ul class="page-list">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="products.html?filter=wishlist">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                </ul>
+            </div>
+            <div class="icons">
+                <a href="products.html?filter=wishlist"><span id="wishlist-count">0</span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
+                <a href="cart.html"><span id="cart-count">0</span><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html" class="avatar"></a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container">
+        <h2 class="cart-page-title">Shopping Cart</h2>
+
+        <div id="empty-cart-box" class="empty-cart-card" style="display: none;">
+            <i class="fa-solid fa-cart-arrow-down"></i>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything to your cart yet.</p>
+            <a href="products.html" class="apply-btn" style="display: inline-block; width: auto; padding: 12px 28px;">Continue Shopping</a>
+        </div>
+
+        <div class="cart-layout" id="cart-content-wrapper">
+            <div class="cart-items-box">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items-body"></tbody>
+                </table>
+            </div>
+
+            <aside class="cart-summary-box">
+                <h3>Order Summary</h3>
+                <div class="coupon-box">
+                    <label for="coupon-input">Promo Code (Try: <strong>SAVE10</strong> or <strong>FLAT500</strong>)</label>
+                    <div class="coupon-input-row">
+                        <input type="text" id="coupon-input" placeholder="Enter coupon code">
+                        <button id="apply-coupon-btn" class="apply-btn" style="width: auto; padding: 8px 16px;">Apply</button>
+                    </div>
+                    <p id="coupon-msg" class="coupon-feedback"></p>
+                    <button id="remove-coupon-btn" class="remove-coupon-link" style="display: none;">Remove Coupon</button>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="summary-subtotal">Rs. 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (5%)</span>
+                        <span id="summary-tax">Rs. 0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span id="summary-shipping">Rs. 0</span>
+                    </div>
+                    <div class="summary-row discount-row" id="discount-row" style="display: none;">
+                        <span>Discount</span>
+                        <span id="summary-discount">- Rs. 0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Grand Total</span>
+                        <span id="summary-total">Rs. 0</span>
+                    </div>
+                </div>
+
+                <a href="checkout.html" id="proceed-checkout-btn" class="apply-btn" style="display: block; text-align: center; margin-top: 1.2rem;">
+                    Proceed to Checkout <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </aside>
+        </div>
+    </main>
+    <footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <h3><i class="fa-solid fa-bag-shopping"></i> ShopEZ</h3>
+            <p>frontend e-commerce demo platform.</p>
+        </div>
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">Orders</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ShopEZ — Frontend Demo Project</p>
+    </div>
+</footer>
+    <script type="module" src="../js/modules/cart.js"></script>
 </body>
 </html>

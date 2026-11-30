@@ -113,7 +113,19 @@ a {
     text-decoration: none;
     color: inherit;
 }
-
+.mega-menu {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #ffffff;
+    /* box-shadow: 0 2px 10px rgba(0, 0, 0, 0); */
+}
+.mega-menu.scrolled {
+    background-color: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
 nav {
     display: flex;
     justify-content: space-between;
@@ -187,7 +199,16 @@ nav {
 .icons a {
     color: black;
 }
-
+#wishlist-count{
+    font-size: 14px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+}
+#cart-count{
+    font-size: 14px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+}
 .avatar {
     height: 30px;
     width: 30px;
@@ -567,53 +588,131 @@ a #category-card-heading {
     align-items: flex-start;
     padding-top: 2rem;
 }
-.filters-sidebar{
+
+.filters-sidebar {
     width: 260px;
     flex-shrink: 0;
     background-color: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 1.5rem;
     font-family: "Poppins", sans-serif;
 }
-.filter-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+
+.sidebar-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
     margin-bottom: 1.2rem;
-    padding-bottom: 0.8rem;
-    border-bottom: 1px solid #e2e8f0;
 }
-.reset-btn{
-    background: none;
-    border: none;
-    font-size: 13px;
+
+.filter-group {
+    border: none; 
+    border-bottom: 1px solid #f1f5f9;
+    border-radius: 0;
+    padding: 0 0 1.2rem 0;
+    margin-bottom: 1.2rem;
+}
+
+.filter-group:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1rem;
+}
+
+.filter-group h4 {
+    font-size: 14px;
     font-weight: 600;
-    color: #ef4444;
-    transition: ease .3s;
+    color: #1e293b;
+    margin-bottom: 0.8rem;
+}
+
+.filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #475569;
     cursor: pointer;
 }
-.reset-btn:hover{
-    background-color: #ef4444;
-    color: white;
+
+.filter-option input[type="radio"] {
+    accent-color: #4f46e5;
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+}
+
+.filter-option .stars {
+    color: #f59e0b;
+    letter-spacing: 1px;
+    font-size: 14px;
+}
+
+
+.filter-group input[type="range"] {
+    width: 100%;
+    accent-color: #4f46e5;
+    cursor: pointer;
+}
+
+.price-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #475569;
+    margin-top: 0.4rem;
+}
+
+
+.filter-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.apply-btn {
+    width: 100%;
+    background-color: #4e46e5e6;
+    color: #ffffff;
+    border: none;
     padding: 10px;
     border-radius: 20px;
-}
-.filter-group{
-    margin-bottom: 1.4rem;
-}
-.filter-group h4{
-    font-size: 14px;
-    margin-bottom: 0.5rem;
-    color: #1e293b;
-}
-.filter-group input[type="range"]{
-    width: 100%;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
     font-family: "Poppins", sans-serif;
-    font-size: 14pc;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
 }
+
+.apply-btn:hover {
+    background-color: #1500fa;
+}
+
+.reset-outline-btn {
+    width: 100%;
+    background-color: #f1f5f9;
+    color: #000000;
+    border: 1px solid #e2e8f0;
+    padding: 9px;
+    border-radius: 20px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.reset-outline-btn:hover {
+    background-color: #e8444445;
+    color: #0f172a;
+}
+
 .filter-group,
 .search-sort-box input,
 .search-sort-box select{
@@ -659,7 +758,7 @@ a #category-card-heading {
     margin-top: 2.5rem;
 }
 .page-btn{
-    padding: 8px;
+    padding: 8px 15px;
     border: 1px solid #cbd5e1;
     background-color: #ffffff;
     border-radius: 8px;
@@ -667,8 +766,409 @@ a #category-card-heading {
     font-weight: 600;
     cursor: pointer;
 }
+.page-btn:hover{
+    background-color: rgb(171, 158, 158);
+}
 .page-btn.active {
     background-color: #4f46ef;
     color: #ffffff;
     border-color: #4f46ef;
+}
+
+
+.details-wrapper {
+    display: flex;
+    gap: 3rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 2.5rem;
+    font-family: "Poppins", sans-serif;
+    align-items: center;
+}
+
+.details-img-box {
+    flex: 1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.details-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.details-info {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.details-category {
+    font-size: 13px;
+    font-weight: 600;
+    color: #4f46e5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.details-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+}
+
+.details-rating {
+    font-size: 15px;
+    color: #f59e0b;
+    font-weight: 600;
+}
+
+.details-price {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.stock-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.stock-badge.in-stock {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.stock-badge.out-stock {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.details-desc {
+    font-size: 15px;
+    color: #475569;
+    line-height: 1.6;
+}
+
+
+.qty-box {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.5rem 0;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.qty-controls button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background-color: #f8fafc;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.qty-controls button:hover {
+    background-color: #e2e8f0;
+}
+
+.qty-controls span {
+    padding: 0 18px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+
+.details-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.details-cart-btn {
+    background-color: #4f46e5;
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.details-cart-btn:hover:not(:disabled) {
+    background-color: #4338ca;
+}
+
+.details-cart-btn:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+.details-wish-btn {
+    background-color: #ffffff;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.details-wish-btn:hover,
+.details-wish-btn.active {
+    border-color: #ef4444;
+    color: #ef4444;
+}
+
+
+.reviews-section {
+    margin-top: 2.5rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.8rem;
+    font-family: "Poppins", sans-serif;
+}
+
+.section-subtitle {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.review-card {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.review-card:last-child {
+    border-bottom: none;
+}
+
+.cart-page-title {
+    font-family: "Poppins", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #0f172a;
+}
+
+.empty-cart-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 4rem 2rem;
+    text-align: center;
+    font-family: "Poppins", sans-serif;
+}
+
+.empty-cart-card i {
+    font-size: 48px;
+    color: #94a3b8;
+    margin-bottom: 1rem;
+}
+
+.empty-cart-card p {
+    color: #64748b;
+    margin: 0.5rem 0 1.5rem 0;
+}
+
+.cart-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.cart-items-box {
+    flex: 2;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Poppins", sans-serif;
+}
+
+.cart-table th {
+    background-color: #f8fafc;
+    text-align: left;
+    padding: 1rem;
+    font-size: 13.5px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 14.5px;
+}
+
+.cart-product-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cart-product-info img {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #f8fafc;
+}
+
+.cart-qty-controls {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.cart-qty-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background-color: #f8fafc;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cart-qty-controls button:hover {
+    background-color: #e2e8f0;
+}
+
+.cart-qty-controls span {
+    padding: 0 12px;
+    font-weight: 600;
+}
+
+.delete-item-btn {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+
+.cart-summary-box {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    font-family: "Poppins", sans-serif;
+}
+
+.cart-summary-box h3 {
+    font-size: 18px;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.coupon-box {
+    margin-bottom: 1.4rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.coupon-box label {
+    display: block;
+    font-size: 12.5px;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.coupon-input-row {
+    display: flex;
+    gap: 8px;
+}
+
+.coupon-input-row input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+}
+
+.coupon-feedback {
+    font-size: 12.5px;
+    margin-top: 6px;
+}
+
+.remove-coupon-link {
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 12px;
+    text-decoration: underline;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.summary-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14.5px;
+    color: #475569;
+}
+
+.discount-row {
+    color: #16a34a;
+    font-weight: 600;
+}
+
+.total-row {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 0.8rem;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
 }

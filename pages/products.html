@@ -24,51 +24,98 @@
             <div class="navbar-page-list">
                 <ul class="page-list">
                     <li><a href="../index.html">Home</a></li>
-                    <li><a href="../pages/products.html">Shop</a></li>
-                    <li><a href="../pages/products.html?filter=wishlist">Wishlist</a></li>
-                    <li><a href="../pages/cart.html">Cart</a></li>
-                    <li><a href="../pages/orders.html">Orders</a></li>
+                    <li><a href="/pages/products.html">Shop</a></li>
+                    <li><a href="products.html?filter=wishlist">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="orders.html">Orders</a></li>
                 </ul>
             </div>
             <div class="icons">
-                <a href="pages/products.html?filter=wishlist"><span id="wishlist-count"></span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
-                <a href="pages/cart.html"><span id="cart-count"></span><i class="fa-solid fa-cart-shopping"></i></a>
-                <div class="avatar"><a href="pages/login.html"></a></div>
+                <a href="products.html?filter=wishlist"><span id="wishlist-count"></span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
+                <a href="cart.html"><span id="cart-count"></span><i class="fa-solid fa-cart-shopping"></i></a>
+                <div class="avatar"><a href="login.html"></a></div>
             </div>
         </nav>
     </div>
     <main class="container3 shop-layout">
-        <aside class="filters-sidebar">
-            <div class="filter-header">
-                <h3>Filters</h3>
-                 <button id="reset-filters-btn" class="reset-btn">Reset All</button>
-            </div>
+                <aside class="filters-sidebar">
+            <h3 class="sidebar-title">Filters</h3>
+
+            <!-- Category Section -->
             <div class="filter-group">
                 <h4>Category</h4>
-                <select id="category-filter">
-                    <option value="All">All categories</option>
-                    <option value="Electronics">Electronics</option>
-                    <option value="Men's Wear">Men's Wear</option>
-                    <option value="Women's Wear">Women's Wear</option>
-                    <option value="Beauty">Beauty</option>
-                    <option value="Sunglasses">Sunglasses</option>
-                    <option value="Jewelery">Jewelery</option>
-                </select>
+                <div class="filter-options" id="category-checkbox-list">
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="All" checked>
+                        <span>All Categories</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Electronics">
+                        <span>Electronics</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Men's Wear">
+                        <span>Men's Wear</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Women's Wear">
+                        <span>Women's Wear</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Beauty">
+                        <span>Beauty</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Sunglasses">
+                        <span>Sunglasses</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="category" value="Jewellery">
+                        <span>Jewellery</span>
+                    </label>
+                </div>
             </div>
+
+            <!-- Price Range Section -->
             <div class="filter-group">
-                <h4>Max Price: Rs. <span id="price-value">10000</span></h4>
-                <input type="range" id="price-filter" min="0" max="10000" step="1" value="10000">
+                <h4>Price Range</h4>
+                <input type="range" id="price-filter" min="500" max="10000" step="500" value="10000">
+                <div class="price-range-labels">
+                    <span>Rs. 0</span>
+                    <span>Rs. <strong id="price-value">10000</strong></span>
+                </div>
             </div>
+
+            <!-- Rating Section -->
             <div class="filter-group">
-                <h4>Minimum Rating</h4>
-                <select id="rating-filter">
-                    <option value="0">All Rating</option>
-                    <option value="4.5">4.5 & above</option>
-                    <option value="4">4.0 & above</option>
-                    <option value="3">3.0 & above</option>
-                </select>
+                <h4>Rating</h4>
+                <div class="filter-options" id="rating-radio-list">
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="0" checked>
+                        <span>All Ratings</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4.5">
+                        <span class="stars">★★★★★</span> <span>4.5 & above</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4">
+                        <span class="stars">★★★★☆</span> <span>4 & above</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="3">
+                        <span class="stars">★★★☆☆</span> <span>3 & above</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="filter-actions">
+                <button id="apply-filters-btn" class="apply-btn">Apply Filters</button>
+                <button id="reset-filters-btn" class="reset-outline-btn">Reset</button>
             </div>
         </aside>
+
         <section class="shop-main">
             <div class="shop-topbar">
                 <h2 id="page-heading">All Products</h2>
@@ -83,12 +130,29 @@
                     </select>
                 </div>
             </div>
-            <p id="result-count" class="result-text">Loading products...</p>
-            <div class="products-grid" id="shop-products-grid"></div>
+            <p id="results-count" class="results-text">Loading products...</p>
+            <div class="product-grid" id="shop-products-grid"></div>
             <div class="pagination-box" id="pagination-controls"></div>
         </section>
     </main>
-
+    <footer class="main-footer">
+    <div class="container footer-content">
+        <div class="footer-brand">
+            <h3><i class="fa-solid fa-bag-shopping"></i> ShopEZ</h3>
+            <p>frontend e-commerce demo platform.</p>
+        </div>
+        <div class="footer-links">
+            <a href="../index.html">Home</a>
+            <a href="products.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="orders.html">Orders</a>
+            <a href="admin.html">Admin</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 ShopEZ — Frontend Demo Project</p>
+    </div>
+</footer>
     <script type="module" src="../js/modules/product.js"></script>
 </body>
 </html>

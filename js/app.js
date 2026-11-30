@@ -2,6 +2,27 @@ import { getData } from "../js/utils/storage.js"
 import { addToCart, updateCartCount } from "../js/modules/cart.js";
 import { toggleWishlist, isWishlisted, updateWishlistCount } from "../js/modules/wishlist.js";
 
+// NAV BAR
+const navbar = document.querySelector(".mega-menu");
+let blurScheduled = false;
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 30) {
+    if (!blurScheduled) {
+      blurScheduled = true;
+      setTimeout(() => {
+        if (window.scrollY > 30) {
+          navbar.classList.add("scrolled");
+        }
+      }, 500);
+    }
+  } else {
+    blurScheduled = false;
+    navbar.classList.remove("scrolled");
+  }
+});
+
+
 // 1. Hero Headphone 3D Tilt Effect
 const heroSection = document.querySelector(".hero");
 const headphoneImg = document.querySelector("#mainimg");
