@@ -3,9 +3,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Account — ShopEZ</title>
+    <link rel="icon" type="image/png" href="../assets/images/bag-shopping-solid.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Playfair+Display+SC:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
-    
+    <div class="mega-menu">
+        <nav>
+            <div class="main-logo"><a href="../index.html"><i class="fa-solid fa-bag-shopping"></i> ShopEZ</a></div>
+            <div class="navbar-page-list">
+                <ul class="page-list">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="products.html?filter=wishlist">Wishlist</a></li>
+                    <li><a href="cart.html">Cart</a></li>
+                    <li><a href="orders.html">Orders</a></li>
+                </ul>
+            </div>
+            <div class="icons">
+                <a href="products.html?filter=wishlist"><span id="wishlist-count">0</span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
+                <a href="cart.html"><span id="cart-count">0</span><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html" class="avatar"></a>
+            </div>
+        </nav>
+    </div>
+
+    <main class="container" style="max-width: 480px; margin-top: 3rem;">
+        <form id="login-form" class="checkout-form-box">
+            <h2>Customer Login / Sign Up</h2>
+            <p style="color: #64748b; font-size: 13.5px; margin-bottom: 1.2rem;">Simulated Demo Account (Stored locally in browser)</p>
+            <div class="form-group">
+                <label for="login-name">Full Name</label>
+                <input type="text" id="login-name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label for="login-email">Email Address</label>
+                <input type="email" id="login-email" placeholder="Enter your email" required>
+            </div>
+            <button type="submit" class="apply-btn" style="margin-top: 1rem;">Continue</button>
+        </form>
+
+        <div id="logged-in-box" class="empty-cart-card" style="display: none;">
+            <i class="fa-solid fa-circle-user" style="color: #4f46e5;"></i>
+            <h3 id="welcome-user-name">User</h3>
+            <p id="welcome-user-email">user@example.com</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                <a href="orders.html" class="apply-btn" style="width: auto; padding: 10px 20px;">My Orders</a>
+                <button id="logout-btn" class="reset-outline-btn" style="width: auto; padding: 10px 20px;">Logout</button>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="../js/modules/checkout.js"></script>
 </body>
 </html>
+

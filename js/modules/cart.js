@@ -1,6 +1,7 @@
 import { saveData, getData } from "../utils/storage.js";
 import { updateWishlistCount } from "./wishlist.js";
 
+
 const CART_KEY = "shopez_cart";
 const COUPON_KEY = "shopez_coupon";
 

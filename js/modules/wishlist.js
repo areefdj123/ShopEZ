@@ -1,5 +1,6 @@
 import { saveData, getData } from "../utils/storage.js";
 
+
 const WISHLIST_KEY = "shopez_wishlist";
 
 export function getWishlist() {

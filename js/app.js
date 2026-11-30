@@ -2,6 +2,7 @@ import { getData } from "../js/utils/storage.js"
 import { addToCart, updateCartCount } from "../js/modules/cart.js";
 import { toggleWishlist, isWishlisted, updateWishlistCount } from "../js/modules/wishlist.js";
 
+
 // NAV BAR
 const navbar = document.querySelector(".mega-menu");
 let blurScheduled = false;

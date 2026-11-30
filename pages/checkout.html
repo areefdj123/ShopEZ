@@ -3,57 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Checkout — ShopEZ</title>
     <link rel="icon" type="image/png" href="../assets/images/bag-shopping-solid.png">
     <link rel="stylesheet" href="../css/style.css">
-    <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link href="https://googleapis.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body>
+    <!-- Shared Navbar -->
     <div class="mega-menu">
         <nav>
             <div class="main-logo">
-                <a href="">
-                    <i class="fa-solid fa-bag-shopping"></i>ShopEZ
-                </a>
+                <a href="../index.html"><i class="fa-solid fa-bag-shopping"></i> ShopEZ</a>
             </div>
             <div class="navbar-page-list">
                 <ul class="page-list">
                     <li><a href="../index.html">Home</a></li>
-                    <li><a href="/pages/products.html">Shop</a></li>
+                    <li><a href="products.html">Shop</a></li>
                     <li><a href="products.html?filter=wishlist">Wishlist</a></li>
                     <li><a href="cart.html">Cart</a></li>
                     <li><a href="orders.html">Orders</a></li>
                 </ul>
             </div>
             <div class="icons">
-                <a href="products.html?filter=wishlist"><span id="wishlist-count"></span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
-                <a href="cart.html"><span id="cart-count"></span><i class="fa-solid fa-cart-shopping"></i></a>
-                <div class="avatar"><a href="login.html"></a></div>
+                <a href="products.html?filter=wishlist"><span id="wishlist-count">0</span><i id="fav-icon" class="fa-regular fa-heart"></i></a>
+                <a href="cart.html"><span id="cart-count">0</span><i class="fa-solid fa-cart-shopping"></i></a>
+                <a href="login.html" class="avatar"></a>
             </div>
         </nav>
     </div>
+
     <main class="container">
         <h2 class="cart-page-title">Checkout</h2>
-        <p class="demo-notice"><i class="fa-solid fa-circle-info"></i>Frontend Demo: Do not enter Real credit cards or wrong password</p>
+        <p class="demo-notice"><i class="fa-solid fa-circle-info"></i> Frontend Demo: Do not enter real credit card or sensitive passwords.</p>
+
+        <!-- Order Confirmation Box (Hidden until order is placed) -->
         <div id="order-confirmation-box" class="empty-cart-card" style="display: none;">
             <i class="fa-solid fa-circle-check" style="color: #16a34a; font-size: 56px;"></i>
-            <h2 style="margin-top: 0.5rem;">Order placed Successfully!</h2>
-            <p id="confirmed-order-id" style="font-weight: 600; color: #0f172a;"></p>
-            <p>Thank you for shopping with ShopEZ. Your product stock has been Updated.</p>
+            <h2 style="margin-top: 0.5rem;">Order Placed Successfully!</h2>
+            <p id="confirmed-order-id" style="font-weight: 600; color: #0f172a; margin: 0.5rem 0;"></p>
+            <p>Thank you for shopping with ShopEZ. Your product stock has been updated.</p>
             <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
                 <a href="orders.html" class="apply-btn" style="width: auto; padding: 12px 24px;">View My Orders</a>
                 <a href="products.html" class="reset-outline-btn" style="width: auto; padding: 12px 24px;">Continue Shopping</a>
             </div>
         </div>
+
+        <!-- Checkout Form & Summary Wrapper -->
         <div id="checkout-wrapper" class="cart-layout">
+            <!-- Left: Shipping & Payment Form -->
             <form id="checkout-form" class="checkout-form-box" novalidate>
                 <h3>Shipping Information</h3>
+
                 <div class="form-group">
                     <label for="fullName">Full Name *</label>
-                    <input type="name" id="fullName" placeholder="e.g., Ali Raza">
-                    <small class="field-error" id="err-fullname"></small>
+                    <input type="text" id="fullName" placeholder="e.g., Ali Raza">
+                    <small class="field-error" id="err-fullName"></small>
                 </div>
+
                 <div class="form-row">
                     <div class="form-group">
                         <label for="email">Email Address *</label>
@@ -62,34 +70,45 @@
                     </div>
                     <div class="form-group">
                         <label for="phone">Phone Number *</label>
-                        <input type="tel" id="phone" placeholder="e.g., 03123456789">
+                        <input type="tel" id="phone" placeholder="e.g., 03001234567">
                         <small class="field-error" id="err-phone"></small>
                     </div>
                 </div>
+
                 <div class="form-group">
                     <label for="address">Complete Street Address *</label>
-                    <input type="text" id="address" placeholder="e.g., House #, Street, Area">
+                    <input type="text" id="address" placeholder="House #, Street, Area">
                     <small class="field-error" id="err-address"></small>
                 </div>
+
                 <div class="form-group">
                     <label for="city">City *</label>
-                    <input type="text" id="city" placeholder="e.g., karachi">
+                    <input type="text" id="city" placeholder="e.g., Karachi">
                     <small class="field-error" id="err-city"></small>
                 </div>
+
                 <h3 style="margin-top: 1.5rem;">Payment Method</h3>
                 <div class="payment-options">
                     <label class="filter-option">
-                        <input type="radio" name="paymentMethod" value="Cash on Delivery">
+                        <input type="radio" name="paymentMethod" value="Cash on Delivery" checked>
+                        <span>Cash on Delivery (COD)</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="paymentMethod" value="Simulated Card">
                         <span>Credit / Debit Card (Simulated)</span>
                     </label>
                 </div>
-                <button type="submit" class="apply-btn" style="margin-top: 1.5rem; padding: 12px;font-size: 16px;">
+
+                <button type="submit" class="apply-btn" style="margin-top: 1.5rem; padding: 12px; font-size: 16px;">
                     Place Order
                 </button>
             </form>
+
+            <!-- Right: Order Summary -->
             <aside class="cart-summary-box">
                 <h3>Order Summary</h3>
                 <div id="checkout-items-list" class="checkout-mini-list"></div>
+
                 <div class="summary-rows">
                     <div class="summary-row">
                         <span>Subtotal</span>
@@ -115,6 +134,7 @@
             </aside>
         </div>
     </main>
+
     <script type="module" src="../js/modules/checkout.js"></script>
 </body>
 </html>
