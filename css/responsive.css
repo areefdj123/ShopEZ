@@ -156,7 +156,7 @@
 }
 
 /* 4. Mobile Phones (Max-Width: 480px) */
-@media (max-width: 767px) {
+@media (min-width: 200px) and (max-width: 767px) {
     .container {
         padding: 1rem !important;
     }
@@ -176,7 +176,7 @@
     }
 
     .page-list {
-        gap: 0.5rem;
+        gap: 0.5rem !important;
         font-size: 13.5px;
     }
 
@@ -260,7 +260,9 @@
     .stat-card {
         flex: 1 1 100%;
     }
-
+    .section-header{
+        gap: 2rem !important;
+    }
     .footer-content {
         flex-direction: column;
         text-align: center;
