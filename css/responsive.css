@@ -176,7 +176,7 @@
     }
 
     .page-list {
-        gap: 0.8rem;
+        gap: 0.5rem;
         font-size: 13.5px;
     }
 
@@ -235,7 +235,9 @@
     .details-actions {
         flex-direction: column;
     }
-
+    .coupon-input-row{
+        flex-direction: column !important;
+    }
     .details-cart-btn,
     .details-wish-btn {
         width: 100%;
