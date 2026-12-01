@@ -93,7 +93,7 @@ async function initAdminDashboard() {
               </span>
             </td>
             <td>
-              <button class="admin-edit-btn" data-id="${p.id}">Edit</button>
+              
               <button class="admin-delete-btn" data-id="${p.id}">Delete</button>
             </td>
           </tr>
