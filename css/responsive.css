@@ -205,6 +205,9 @@
     #page-heading{
         padding: 0 1rem;
     }
+    #section-header-heading{
+        font-size: 18px !important;
+    }
     .search-sort-box {
         flex-direction: column;
         padding: 0 1rem !important;
@@ -260,7 +263,8 @@
         flex: 1 1 100%;
     }
     .section-header{
-        gap: 2rem !important;
+        /* gap: 4rem !important; */
+        justify-content: space-between !important;
     }
     .footer-content {
         flex-direction: column;
