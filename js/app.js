@@ -83,51 +83,54 @@ async function loadHomeProducts() {
   const trendingBox = document.querySelector("#trending-products");
   const recentBox = document.querySelector("#recently-viewed-products");
 
-  try {
-    const response = await fetch("./js/data/product.json");
-    const products = await response.json();
+    try {
+      const response = await fetch("./js/data/product.json");
+      const products = await response.json();
 
-    // Featured Products
-    if (featuredBox) {
-      const featuredList = products.filter((item) => item.isFeatured === true);
-      featuredBox.innerHTML = featuredList.map((item) => createCard(item)).join("");
-    }
-
-    // Trending Products
-    if (trendingBox) {
-      const trendingList = products.filter((item) => item.isTrending === true);
-      trendingBox.innerHTML = trendingList.map((item) => createCard(item)).join("");
-    }
-
-    // Recently Viewed Products
-    if (recentBox) {
-      const recentIds = getData("shopez_recent", []);
-      const recentList = recentIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
-      recentBox.innerHTML = recentList.length
-        ? recentList.map((item) => createCard(item)).join("")
-        : "<p>No recently viewed products yet.</p>";
-    }
-
-    // Event Delegation for Add to Cart & Wishlist Heart
-    document.body.addEventListener("click", (e) => {
-      const cartBtn = e.target.closest(".add-cart-btn");
-      if (cartBtn) {
-        const id = Number(cartBtn.dataset.id);
-        const product = products.find((p) => p.id === id);
-        if (product) addToCart(product, 1);
+      // Featured Products
+      if (featuredBox) {
+        const featuredList = products.filter((item) => item.isFeatured === true);
+        featuredBox.innerHTML = featuredList.map((item) => createCard(item)).join("");
       }
 
-      const wishBtn = e.target.closest(".wishlist-btn");
-      if (wishBtn) {
-        const id = Number(wishBtn.dataset.id);
-        const added = toggleWishlist(id);
-        wishBtn.classList.toggle("active", added);
-        wishBtn.querySelector("i").className = `${added ? "fa-solid" : "fa-regular"} fa-heart`;
+      // Trending Products
+      if (trendingBox) {
+        const trendingList = products.filter((item) => item.isTrending === true);
+        trendingBox.innerHTML = trendingList.map((item) => createCard(item)).join("");
       }
-    });
-  } catch (error) {
-    console.log("Error loading products:", error);
+
+      // Recently Viewed Products
+          // Recently Viewed Products
+      const recentBox = document.querySelector("#recently-viewed-products");
+      if (recentBox) {
+        const recentIds = getData("shopez_recent", []);
+        const recentList = recentIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+        recentBox.innerHTML = recentList.length
+          ? recentList.map((item) => createCard(item)).join("")
+          : "<p>No recently viewed products yet.</p>";
+      }
+
+
+      // Event Delegation for Add to Cart & Wishlist Heart
+      document.body.addEventListener("click", (e) => {
+        const cartBtn = e.target.closest(".add-cart-btn");
+        if (cartBtn) {
+          const id = Number(cartBtn.dataset.id);
+          const product = products.find((p) => p.id === id);
+          if (product) addToCart(product, 1);
+        }
+
+        const wishBtn = e.target.closest(".wishlist-btn");
+        if (wishBtn) {
+          const id = Number(wishBtn.dataset.id);
+          const added = toggleWishlist(id);
+          wishBtn.classList.toggle("active", added);
+          wishBtn.querySelector("i").className = `${added ? "fa-solid" : "fa-regular"} fa-heart`;
+        }
+      });
+    } catch (error) {
+      console.log("Error loading products:", error);
+    }
   }
-}
 
-loadHomeProducts();
+  loadHomeProducts();

@@ -1310,3 +1310,9 @@ input[type="file"]::file-selector-button {
 input[type="file"]::file-selector-button:hover {
     background-color: #4338ca;
 }
+
+#recent-products-grid{
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}

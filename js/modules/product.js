@@ -62,67 +62,67 @@ function createShopCard(product) {
 }
 
 // Master Filter + Sort + Pagination Function
-function renderFilteredProducts() {
-  let filtered = [...state.allProducts];
+  function renderFilteredProducts() {
+    let filtered = [...state.allProducts];
 
-  // 1. Wishlist Filter (?filter=wishlist)
-  if (state.onlyWishlist) {
-    const wishlistIds = getWishlist();
-    filtered = filtered.filter((p) => wishlistIds.includes(p.id));
+    // 1. Wishlist Filter (?filter=wishlist)
+    if (state.onlyWishlist) {
+      const wishlistIds = getWishlist();
+      filtered = filtered.filter((p) => wishlistIds.includes(p.id));
+    }
+
+    // 2. Search Filter (Case-insensitive)
+    if (state.search.trim() !== "") {
+      const query = state.search.toLowerCase();
+      filtered = filtered.filter((p) => p.title.toLowerCase().includes(query));
+    }
+
+    // 3. Category Filter
+    if (state.category !== "All") {
+      filtered = filtered.filter((p) => p.category === state.category);
+    }
+
+    // 4. Price Filter
+    filtered = filtered.filter((p) => p.price <= state.maxPrice);
+
+    // 5. Rating Filter
+    if (state.minRating > 0) {
+      filtered = filtered.filter((p) => p.rating >= state.minRating);
+    }
+
+    // 6. Sorting
+    if (state.sortBy === "price-low") {
+      filtered.sort((a, b) => a.price - b.price);
+    } else if (state.sortBy === "price-high") {
+      filtered.sort((a, b) => b.price - a.price);
+    } else if (state.sortBy === "rating") {
+      filtered.sort((a, b) => b.rating - a.rating);
+    } else if (state.sortBy === "popularity") {
+      filtered.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    }
+
+    // Update Result Count Safely
+    if (resultsCountText) {
+      resultsCountText.textContent = `Showing ${filtered.length} product(s)`;
+    }
+
+    // Empty State
+    if (filtered.length === 0) {
+      productsGrid.innerHTML = `<p style="padding: 2rem; font-family: Poppins;">No products found matching your criteria.</p>`;
+      paginationBox.innerHTML = "";
+      return;
+    }
+
+    // 7. Pagination
+    const totalPages = Math.ceil(filtered.length / state.itemsPerPage);
+    if (state.currentPage > totalPages) state.currentPage = 1;
+
+    const startIndex = (state.currentPage - 1) * state.itemsPerPage;
+    const paginatedItems = filtered.slice(startIndex, startIndex + state.itemsPerPage);
+
+    productsGrid.innerHTML = paginatedItems.map((item) => createShopCard(item)).join("");
+    renderPaginationButtons(totalPages);
   }
-
-  // 2. Search Filter (Case-insensitive)
-  if (state.search.trim() !== "") {
-    const query = state.search.toLowerCase();
-    filtered = filtered.filter((p) => p.title.toLowerCase().includes(query));
-  }
-
-  // 3. Category Filter
-  if (state.category !== "All") {
-    filtered = filtered.filter((p) => p.category === state.category);
-  }
-
-  // 4. Price Filter
-  filtered = filtered.filter((p) => p.price <= state.maxPrice);
-
-  // 5. Rating Filter
-  if (state.minRating > 0) {
-    filtered = filtered.filter((p) => p.rating >= state.minRating);
-  }
-
-  // 6. Sorting
-  if (state.sortBy === "price-low") {
-    filtered.sort((a, b) => a.price - b.price);
-  } else if (state.sortBy === "price-high") {
-    filtered.sort((a, b) => b.price - a.price);
-  } else if (state.sortBy === "rating") {
-    filtered.sort((a, b) => b.rating - a.rating);
-  } else if (state.sortBy === "popularity") {
-    filtered.sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
-  }
-
-  // Update Result Count Safely
-  if (resultsCountText) {
-    resultsCountText.textContent = `Showing ${filtered.length} product(s)`;
-  }
-
-  // Empty State
-  if (filtered.length === 0) {
-    productsGrid.innerHTML = `<p style="padding: 2rem; font-family: Poppins;">No products found matching your criteria.</p>`;
-    paginationBox.innerHTML = "";
-    return;
-  }
-
-  // 7. Pagination
-  const totalPages = Math.ceil(filtered.length / state.itemsPerPage);
-  if (state.currentPage > totalPages) state.currentPage = 1;
-
-  const startIndex = (state.currentPage - 1) * state.itemsPerPage;
-  const paginatedItems = filtered.slice(startIndex, startIndex + state.itemsPerPage);
-
-  productsGrid.innerHTML = paginatedItems.map((item) => createShopCard(item)).join("");
-  renderPaginationButtons(totalPages);
-}
 
 function renderPaginationButtons(totalPages) {
   if (totalPages <= 1) {
