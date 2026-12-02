@@ -11,11 +11,7 @@ window.addEventListener("scroll", () => {
   if (window.scrollY > 30) {
     if (!blurScheduled) {
       blurScheduled = true;
-      setTimeout(() => {
-        if (window.scrollY > 30) {
-          navbar.classList.add("scrolled");
-        }
-      }, 500);
+      se
     }
   } else {
     blurScheduled = false;
@@ -104,10 +100,7 @@ async function loadHomeProducts() {
       const recentBox = document.querySelector("#recently-viewed-products");
       if (recentBox) {
         const recentIds = getData("shopez_recent", []);
-        const recentList = recentIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
-        recentBox.innerHTML = recentList.length
-          ? recentList.map((item) => createCard(item)).join("")
-          : "<p>No recently viewed products yet.</p>";
+        const recentList = recentIds.map((i
       }
 
 

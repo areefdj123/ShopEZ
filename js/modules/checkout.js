@@ -1,20 +1,7 @@
 import { getData, saveData } from "../utils/storage.js";
 import { getCart, calculateCartTotals, updateCartCount } from "./cart.js";
 import { updateWishlistCount } from "./wishlist.js";
-import { validateCheckoutForm } from "../utils/validatation.js";
 
-
-const ORDERS_KEY = "shopez_orders";
-const USER_KEY = "shopez_user";
-const PRODUCTS_KEY = "shopez_products";
-
-// --- 1. CHECKOUT PAGE LOGIC ---
-async function initCheckoutPage() {
-  const checkoutForm = document.querySelector("#checkout-form");
-  if (!checkoutForm) return;
-
-  updateCartCount();
-  updateWishlistCount();
 
   const cart = getCart();
   const wrapper = document.querySelector("#checkout-wrapper");
