@@ -1,4 +1,31 @@
- K.", "rating": 4, "comment": "Battery lasts almost a full week." }]
+[
+  {
+    "id": 1,
+    "title": "Wireless Noise Cancelling Headphones",
+    "price": 8500,
+    "category": "Electronics",
+    "rating": 4.8,
+    "stock": 12,
+    "popularity": 98,
+    "isFeatured": true,
+    "isTrending": true,
+    "image": "../assets/images/headphone1.jpg",
+    "description": "Over-ear Bluetooth headphones with active noise cancellation and 30-hour battery life.",
+    "reviews": [{ "user": "Ali R.", "rating": 5, "comment": "Amazing sound quality and comfort!" }]
+  },
+  {
+    "id": 2,
+    "title": "Smart Fitness Watch Pro",
+    "price": 6200,
+    "category": "Watches",
+    "rating": 4.5,
+    "stock": 8,
+    "popularity": 90,
+    "isFeatured": true,
+    "isTrending": false,
+    "image": "../assets/images/firstwatchpic.jpg",
+    "description": "Water-resistant smartwatch with heart rate monitor, GPS, and sleep tracking.",
+    "reviews": [{ "user": "Sara K.", "rating": 4, "comment": "Battery lasts almost a full week." }]
   },
   {
     "id": 3,

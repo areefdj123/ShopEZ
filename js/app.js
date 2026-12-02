@@ -96,11 +96,14 @@ async function loadHomeProducts() {
       }
 
       // Recently Viewed Products
-          // Recently Viewed Products
+
       const recentBox = document.querySelector("#recently-viewed-products");
       if (recentBox) {
         const recentIds = getData("shopez_recent", []);
-        const recentList = recentIds.map((i
+        const recentList = recentIds.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+        recentBox.innerHTML = recentList.length
+          ? recentList.map((item) => createCard(item)).join("")
+          : "<p>No recently viewed products yet.</p>";
       }
 
 

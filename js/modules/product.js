@@ -383,7 +383,13 @@ async function initProductDetails() {
         <div class="details-img-box">
           <img src="${imgPath}" alt="${product.title}" onerror="this.onerror=null; this.src='../assets/images/header-image.png';">
         </div>
-       
+        <div class="details-info">
+          <span class="details-category">${product.category}</span>
+          <h1 class="details-title">${product.title}</h1>
+          <div class="details-rating">⭐ ${product.rating} (${product.reviews?.length || 0} Reviews)</div>
+          <div class="details-price">Rs. ${product.price}</div>
+          <span class="stock-badge ${product.stock > 0 ? "in-stock" : "out-stock"}">
+            ${product.stock > 0 ? `In Stock (${product.stock} available)` : "Out of Stock"}
           </span>
           <p class="details-desc">${product.description}</p>
 

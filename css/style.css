@@ -76,7 +76,7 @@ nav {
   left: 0;
   bottom: -0px;
   width: 100%;
-  height: 3px;
+  height: 2px;
   background-color: rgb(69, 8, 211);
 
   transform: scaleX(0);
@@ -1317,4 +1317,9 @@ input[type="file"]::file-selector-button:hover {
     display: flex;
     gap: 1rem;
     align-items: center;
+}
+#recently-viewed-products{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
 }

@@ -125,7 +125,12 @@ function initCartPage() {
                 <button class="cart-plus-btn" data-id="${item.id}">+</button>
               </div>
             </td>
-   
+            <td><strong>Rs. ${itemTotal.toLocaleString()}</strong></td>
+            <td>
+              <button class="delete-item-btn" data-id="${item.id}" title="Remove item">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </td>
           </tr>
         `;
       })
